@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🔋 LowBat — Still Charging T-Shirt</title>
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/3103/3103446.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@400;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      cursor: none;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(180deg, #0a0a0a 0%, #111 100%);
+      color: #e5e5e5;
+      overflow-x: hidden;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    body::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cursor {
+      width: 16px;
+      height: 16px;
+      border: 2px solid #3fbf73;
+      border-radius: 50%;
+      position: fixed;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      transition: all 0.12s ease;
+      z-index: 9999;
+    }
+
+    .cursor.hover {
+      transform: translate(-50%, -50%) scale(1.8);
+      background-color: rgba(63, 191, 115, 0.15);
+    }
+
+    .navbar {
+      backdrop-filter: blur(8px);
+      background: rgba(15, 15, 15, 0.6);
+      font-family: 'Poppins', sans-serif;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* ===== LOWBAT glow hover ===== */
+    .lowbat-hover {
+      color: #d1d1d1;
+      transition: all 0.3s ease;
+    }
+
+    .lowbat-hover:hover {
+      color: #3fbf73;
+      text-shadow: 0 0 12px rgba(63, 191, 115, 0.7);
+    }
+
+    .glass-card {
+      background: rgba(25, 25, 25, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.3s ease;
+      height: 480px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #3fbf73 #1a1a1a;
+    }
+
+    .glass-card::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .glass-card::-webkit-scrollbar-track {
+      background: rgba(25, 25, 25, 0.3);
+    }
+
+    .glass-card::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #3fbf73, #2f9f63);
+      border-radius: 4px;
+    }
+
+    .glass-card:hover {
+      box-shadow: 0 0 15px rgba(63, 191, 115, 0.15);
+    }
+
+    @keyframes charging {
+      0% {
+        width: 10%;
+      }
+
+      50% {
+        width: 90%;
+      }
+
+      100% {
+        width: 10%;
+      }
+    }
+
+    footer {
+      background: linear-gradient(to top, #0a0a0a 90%, transparent);
+      text-align: center;
+      padding: 2rem 0;
+      font-family: 'Orbitron', sans-serif;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .active-size {
+      background-color: #3fbf73 !important;
+      color: #0a0a0a !important;
+    }
+
+    .slider {
+      width: 380px;
+      height: auto;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slides {
+      display: flex;
+      transition: transform 0.6s ease;
+    }
+
+    .slide {
+      min-width: 100%;
+      transition: opacity 0.5s ease;
+    }
+
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(10, 10, 10, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #d4d4d4;
+      padding: 0.4rem 0.6rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .slider-btn:hover {
+      background: #3fbf73;
+      color: #0a0a0a;
+      border-color: #3fbf73;
+    }
+
+    .slider-btn.left {
+      left: 10px;
+    }
+
+    .slider-btn.right {
+      right: 10px;
+    }
+
+    @media (max-width: 768px) {
+      section {
+        padding-top: 120px !important;
+        padding-bottom: 80px !important;
+        flex-direction: column;
+        gap: 3rem;
+      }
+
+      .slider {
+        width: 90%;
+        margin-top: 40px;
+      }
+
+      .glass-card {
+        height: auto !important;
+        overflow-y: visible !important;
+        width: 100%;
+        padding-bottom: 40px;
+      }
+
+      footer {
+        margin-top: 40px;
+        padding-bottom: 60px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="cursor" id="cursor"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar fixed top-0 w-full z-50 px-6 py-4 flex justify-between items-center">
+    <h1 class="font-orbitron text-2xl tracking-widest lowbat-hover">LOWBAT</h1>
+    <button id="langToggle"
+      class="border border-gray-500 text-gray-300 px-3 py-1 rounded-lg hover:bg-[#3fbf73] hover:text-black transition text-sm">
+      EN
+    </button>
+  </nav>
+
+  <!-- Hero -->
+  <section class="min-h-screen flex flex-col md:flex-row items-center justify-center px-6 md:px-16 pt-24 space-y-10 md:space-y-0 md:space-x-16">
+    <div class="flex-1 flex justify-center">
+      <div class="slider" id="slider">
+        <div class="slides">
+          <img src="wear.png" class="slide object-contain drop-shadow-[0_0_25px_rgba(255,255,255,0.15)]" alt="Tampak Depan">
+          <img src="wearr.png" class="slide object-contain drop-shadow-[0_0_25px_rgba(255,255,255,0.15)]" alt="Tampak Belakang">
+        </div>
+        <button class="slider-btn left" id="prevBtn">&#10094;</button>
+        <button class="slider-btn right" id="nextBtn">&#10095;</button>
+      </div>
+    </div>
+
+    <!-- Right -->
+    <div class="flex-1 w-full md:w-auto">
+      <div class="glass-card p-8 rounded-2xl">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4 font-orbitron tracking-wide text-white" id="title">Still Charging T-Shirt</h2>
+        <p class="text-gray-400 mb-4" id="desc">
+          Kaos urban dengan pesan energi rendah tapi tetap bergerak. Desain "Still Charging" dari LowBat — buat kamu yang belum habis, cuma istirahat sebentar.
+        </p>
+
+        <div class="flex items-center mb-4">
+          <span class="text-2xl font-bold text-[#3fbf73] mr-3">Rp 89.900</span>
+          <span class="line-through text-gray-500">Rp 149.900</span>
+        </div>
+
+        <!-- <div class="mb-4">
+          <h3 class="text-sm text-gray-400 mb-2" id="colorTitle">Warna</h3>
+          <div class="flex space-x-3">
+            <div class="w-6 h-6 rounded-full bg-black border border-gray-600 cursor-pointer hover:ring-2 hover:ring-[#3fbf73]"
+              data-img-front="https://i.ibb.co/zRVcDNs/black-tshirt-mockup.png"
+              data-img-back="https://i.ibb.co/t4wV3fm/black-tshirt-back.png"></div>
+            <div class="w-6 h-6 rounded-full bg-gray-600 border border-gray-500 cursor-pointer hover:ring-2 hover:ring-[#3fbf73]"
+              data-img-front="https://i.ibb.co/7jv1QKH/gray-tshirt.png"
+              data-img-back="https://i.ibb.co/x1QkPxx/gray-tshirt-back.png"></div>
+            <div class="w-6 h-6 rounded-full bg-neutral-300 border border-gray-400 cursor-pointer hover:ring-2 hover:ring-[#3fbf73]"
+              data-img-front="https://i.ibb.co/f9gyPqW/white-tshirt.png"
+              data-img-back="https://i.ibb.co/N6pjYvz/white-tshirt-back.png"></div>
+          </div>
+        </div> -->
+
+        <div class="mb-6">
+          <h3 class="text-sm text-gray-400 mb-2" id="sizeTitle">Ukuran</h3>
+          <div class="flex space-x-2">
+            <button class="size-btn px-3 py-1 border border-gray-500 rounded hover:bg-[#3fbf73] hover:text-black transition">S</button>
+            <button class="size-btn px-3 py-1 border border-gray-500 rounded hover:bg-[#3fbf73] hover:text-black transition">M</button>
+            <button class="size-btn px-3 py-1 border border-gray-500 rounded hover:bg-[#3fbf73] hover:text-black transition">L</button>
+            <button class="size-btn px-3 py-1 border border-gray-500 rounded hover:bg-[#3fbf73] hover:text-black transition">XL</button>
+          </div>
+        </div>
+
+        <button class="bg-[#3fbf73] text-black font-semibold px-6 py-2 rounded-lg hover:bg-[#35a866] transition" id="addCartBtn">Add to Cart</button>
+
+        <div class="mt-8 flex items-center space-x-2">
+          <div class="w-32 h-2 bg-gray-800 rounded-full overflow-hidden">
+            <div class="h-full bg-[#3fbf73] animate-[charging_4s_ease-in-out_infinite]"></div>
+          </div>
+          <span class="text-gray-400 text-sm" id="chargingText">Still Charging...</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="lowbat-hover tracking-wide text-gray-300">LOWBAT</p>
+    <p class="text-gray-500 italic mt-2" id="footerQuote">“Low battery doesn’t mean stop — it means recharge.”</p>
+  </footer>
+
+  <script>
+    const cursor = document.getElementById('cursor');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+    document.querySelectorAll('a, button, .glass-card, .lowbat-hover').forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+    });
+
+    const slides = document.querySelector('.slides');
+    const slideImgs = document.querySelectorAll('.slide');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    let index = 0;
+
+    function showSlide(i) {
+      if (i < 0) index = slideImgs.length - 1;
+      else if (i >= slideImgs.length) index = 0;
+      slides.style.transform = `translateX(-${index * 100}%)`;
+    }
+
+    prevBtn.addEventListener('click', () => { index--; showSlide(index); });
+    nextBtn.addEventListener('click', () => { index++; showSlide(index); });
+
+    const colorBtns = document.querySelectorAll('[data-img-front]');
+    colorBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const front = btn.getAttribute('data-img-front');
+        const back = btn.getAttribute('data-img-back');
+        slideImgs[0].src = front;
+        slideImgs[1].src = back;
+      });
+    });
+
+    const sizeBtns = document.querySelectorAll('.size-btn');
+    sizeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        sizeBtns.forEach(b => b.classList.remove('active-size'));
+        btn.classList.add('active-size');
+      });
+    });
+
+    const langToggle = document.getElementById('langToggle');
+    const texts = {
+      id: {
+        title: 'Kaos "Still Charging"',
+        desc: 'Kaos urban bertema energi rendah tapi tetap jalan. “Still Charging” dari LowBat — buat kamu yang belum habis, cuma isi ulang.',
+        colorTitle: 'Warna',
+        sizeTitle: 'Ukuran',
+        addCartBtn: 'Tambah ke Keranjang',
+        chargingText: 'Masih Mengisi...',
+        footerQuote: '“Baterai lemah bukan berarti berhenti — tapi isi ulang.”'
+      },
+      en: {
+        title: 'Still Charging T-Shirt',
+        desc: 'An urban tee that says low energy but still moving. The "Still Charging" design from LowBat — for those who aren’t done yet, just recharging.',
+        colorTitle: 'Color',
+        sizeTitle: 'Size',
+        addCartBtn: 'Add to Cart',
+        chargingText: 'Still Charging...',
+        footerQuote: '“Low battery doesn’t mean stop — it means recharge.”'
+      }
+    };
+
+    let currentLang = 'id';
+    langToggle.addEventListener('click', () => {
+      currentLang = currentLang === 'id' ? 'en' : 'id';
+      const langData = texts[currentLang];
+      document.getElementById('title').textContent = langData.title;
+      document.getElementById('desc').textContent = langData.desc;
+      document.getElementById('colorTitle').textContent = langData.colorTitle;
+      document.getElementById('sizeTitle').textContent = langData.sizeTitle;
+      document.getElementById('addCartBtn').textContent = langData.addCartBtn;
+      document.getElementById('chargingText').textContent = langData.chargingText;
+      document.getElementById('footerQuote').textContent = langData.footerQuote;
+      langToggle.textContent = currentLang.toUpperCase() === 'ID' ? 'EN' : 'ID';
+    });
+  </script>
+</body>
+</html>
